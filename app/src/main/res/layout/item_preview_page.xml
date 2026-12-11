@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/camera_bg">
+
+    <com.workstamp.camera.ui.preview.ZoomableImageView
+        android:id="@+id/ivPreviewPage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/gallery_photo_desc" />
+
+    <TextView
+        android:id="@+id/tvPageLoadError"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/preview_load_failed"
+        android:textColor="@color/camera_on_surface_muted"
+        android:textSize="16sp"
+        android:visibility="gone" />
+</FrameLayout>

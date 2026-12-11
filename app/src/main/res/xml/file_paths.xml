@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 仅开放日志导出目录，供分享面板读取 -->
+    <cache-path
+        name="log_export"
+        path="log_export/" />
+</paths>

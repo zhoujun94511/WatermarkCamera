@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "classic",
+  "label": "经典打卡",
+  "layout": "classic",
+  "order": 10,
+  "fields": [
+    { "key": "badge", "label": "打卡" },
+    { "key": "time", "label": "时间" },
+    { "key": "date", "label": "日期" },
+    { "key": "location", "label": "地点" }
+  ],
+  "i18n": {
+    "en": {
+      "label": "Classic",
+      "fields": { "badge": "Check-in", "time": "Time", "date": "Date", "location": "Location" }
+    }
+  },
+  "colors": {
+    "accentLine": "#FF403DF0",
+    "badgeBackground": "#FF3D3BE7",
+    "badgeText": "#FFFFFFFF",
+    "timeBackground": "#FFFFFFFF",
+    "timeText": "#FF111111",
+    "infoText": "#FFFFFFFF",
+    "textShadow": "#B3000000"
+  },
+  "metrics": {
+    "horizontalMargin": 0.050,
+    "verticalMargin": 0.048,
+    "decorationLineWidth": 0.0068,
+    "decorationLineGap": 0.036,
+    "capsuleCornerRadius": 0.017,
+    "badgeTextSize": 0.056,
+    "timeTextSize": 0.060,
+    "badgeHorizontalPadding": 0.026,
+    "timeHorizontalPadding": 0.028,
+    "capsuleVerticalPadding": 0.018,
+    "infoTextSize": 0.0385,
+    "rowGapAfterCapsule": 0.026,
+    "rowGapBetweenInfo": 0.014,
+    "locationLineSpacing": 0.008,
+    "locationWidthFraction": 0.54,
+    "textShadowRadius": 0.005,
+    "textShadowDy": 0.002
+  }
+}

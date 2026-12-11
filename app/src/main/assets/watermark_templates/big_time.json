@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "big_time",
+  "label": "简约时间",
+  "layout": "bigtime",
+  "order": 20,
+  "fields": [
+    { "key": "time", "label": "时间" },
+    { "key": "date", "label": "日期" },
+    { "key": "location", "label": "地点" }
+  ],
+  "i18n": {
+    "en": {
+      "label": "Big Time",
+      "fields": { "time": "Time", "date": "Date", "location": "Location" }
+    }
+  },
+  "colors": {
+    "text": "#FFFFFFFF",
+    "accent": "#FF403DF0",
+    "shadow": "#B3000000"
+  },
+  "metrics": {
+    "horizontalMargin": 0.050,
+    "verticalMargin": 0.048,
+    "shadowRadius": 0.005,
+    "shadowDy": 0.002,
+    "lineSpacing": 0.008,
+    "timeSize": 0.150,
+    "infoSize": 0.040,
+    "gap": 0.028,
+    "barWidth": 0.006,
+    "barHeightFraction": 0.62,
+    "columnGap": 0.006,
+    "locationGap": 0.018,
+    "locationWidthFraction": 0.80
+  }
+}

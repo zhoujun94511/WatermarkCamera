@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌与桌面图标 -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="brand_primary">#004AC6</color>
+    <color name="brand_primary_container">#2563EB</color>
+    <color name="brand_primary_dark">#003896</color>
+    <color name="brand_secondary">#712AE2</color>
+
+    <!-- 语义状态色（定位状态胶囊等） -->
+    <color name="status_success">#15803D</color>
+    <color name="status_warning">#B45309</color>
+    <color name="status_error">#BA1A1A</color>
+    <color name="on_status">#FFFFFF</color>
+
+    <!-- 浅色模式 Material 3 Tonal 表面层级 -->
+    <color name="app_surface">#FAF8FF</color>
+    <color name="app_surface_card">#FFFFFF</color>
+    <color name="app_surface_container_low">#F0F0FB</color>
+    <color name="app_surface_container">#EDEDF9</color>
+    <color name="app_outline_variant">#DFE1F3</color>
+    <color name="app_outline">#C3C6D7</color>
+    <color name="primary_container_bg">#DBE1FF</color>
+    <color name="on_primary_container_text">#004AC6</color>
+    <color name="success_container_bg">#DCFCE7</color>
+    <color name="on_success_container_text">#14532D</color>
+    <color name="text_primary">#191B23</color>
+    <color name="text_secondary">#434654</color>
+    <color name="surface_light">#FFFFFF</color>
+
+    <!-- 相机深色取景器专用色（不受日间模式影响，保证取景高对比） -->
+    <color name="camera_bg">#0C0E16</color>
+    <color name="camera_bar_bg">#191B23</color>
+    <!-- 样式缩略图留边底色，取缩略图渐变背景的中间色 -->
+    <color name="wm_style_preview_bg">#2B3143</color>
+    <color name="camera_control_bg">#282A32</color>
+    <color name="camera_border">#434655</color>
+    <color name="camera_on_surface">#E1E2ED</color>
+    <color name="camera_on_surface_muted">#C3C6D7</color>
+    <color name="camera_accent_light">#B4C5FF</color>
+    <color name="camera_popover_border">#45464F</color>
+    <!-- 16:9 / 全屏：栏的外沿略深、靠画面一侧完全透明，避免整块挡住取景 -->
+    <color name="camera_bar_bg_translucent">#99191B23</color>
+    <color name="camera_bar_scrim_clear">#00191B23</color>
+    <color name="camera_bg_translucent">#990C0E16</color>
+
+    <!-- 水印专用品牌色 -->
+    <color name="watermark_accent">#403DF0</color>
+    <color name="watermark_badge_bg">#3D3BE7</color>
+    <color name="watermark_time_bg">#FFFFFF</color>
+    <color name="watermark_time_text">#111111</color>
+    <color name="watermark_info_text">#FFFFFF</color>
+</resources>

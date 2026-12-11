@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "minimal",
+  "label": "极简角标",
+  "layout": "minimal",
+  "order": 50,
+  "fields": [
+    { "key": "date", "label": "日期" },
+    { "key": "time", "label": "时间" },
+    { "key": "location", "label": "地点" }
+  ],
+  "i18n": {
+    "en": {
+      "label": "Minimal",
+      "fields": { "date": "Date", "time": "Time", "location": "Location" }
+    }
+  },
+  "colors": {
+    "text": "#FFFFFFFF",
+    "shadow": "#B3000000"
+  },
+  "metrics": {
+    "horizontalMargin": 0.050,
+    "verticalMargin": 0.048,
+    "shadowRadius": 0.005,
+    "shadowDy": 0.002,
+    "lineSpacing": 0.008,
+    "textSize": 0.034,
+    "maxWidthFraction": 0.70
+  }
+}
