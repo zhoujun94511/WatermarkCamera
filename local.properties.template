@@ -1,0 +1,10 @@
+# 复制本文件为 local.properties 并填入您的本地 SDK 路径与密钥（local.properties 已被 .gitignore 忽略）
+# 已设置 ANDROID_HOME 环境变量时可省略 sdk.dir；按系统选择一行取消注释：
+# Windows：sdk.dir=C:/Users/<用户名>/AppData/Local/Android/Sdk
+# macOS：  sdk.dir=/Users/<用户名>/Library/Android/sdk
+# Linux：  sdk.dir=/home/<用户名>/Android/Sdk
+
+# 百度开放平台 AK（构建期自动加密，运行时解密；留空则自动使用 Android 原生定位与离线兜底）
+BAIDU_AK=YOUR_BAIDU_AK_HERE
+# 百度 AK 约定的每秒请求上限（逆地理 + IP 定位合计），默认 2
+BAIDU_QPS=2

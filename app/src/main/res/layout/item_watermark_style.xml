@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 水印样式面板中的单张样式卡：上方为模板实时渲染的缩略图（完整显示，不裁切文字），下方为样式名称 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_wm_style_unselected"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/ivStylePreview"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@color/wm_style_preview_bg"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter" />
+
+    <TextView
+        android:id="@+id/tvStyleName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/surface_light"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+</LinearLayout>

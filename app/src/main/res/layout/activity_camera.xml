@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/camera_bg">
+
+    <!-- 中间：实时取景画面，叠加与成片一致的实时水印。
+         放在首位使上下栏绘制在其上方：16:9 / 全屏时取景延伸到栏下，比例由 CameraActivity 用 ConstraintSet 切换 -->
+    <FrameLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/camera_bg"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintDimensionRatio="3:4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:implementationMode="performance"
+            app:scaleType="fillCenter" />
+
+        <!-- 可选 3×3 取景辅助九宫格（由设置页开关控制，默认关闭） -->
+        <com.workstamp.camera.ui.camera.GridOverlayView
+            android:id="@+id/gridOverlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- 实时水印：与成片使用同一绘制器，选中样式后立即可见 -->
+        <com.workstamp.camera.ui.camera.WatermarkOverlayView
+            android:id="@+id/watermarkOverlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- 点击对焦提示环 -->
+        <View
+            android:id="@+id/focusRingView"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_focus_ring"
+            android:visibility="gone" />
+
+        <!-- 快门闪白反馈层 -->
+        <View
+            android:id="@+id/shutterFlashView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="#FFFFFF"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- 顶部深石板控制栏：闪光灯 / 画面比例 / 水印样式 / 设置 -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/camera_bar_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnFlash"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_circle_dark"
+            android:contentDescription="@string/camera_flash_desc"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_flash_off" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/btnAspectRatio"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_pill_dark"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_aspect_ratio" />
+
+            <TextView
+                android:id="@+id/tvAspectRatio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:text="4:3"
+                android:textColor="@color/surface_light"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/btnWatermarkStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_pill_dark"
+            android:clickable="true"
+            android:contentDescription="@string/camera_watermark_style_title"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_watermark_style" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:text="@string/camera_watermark_entry"
+                android:textColor="@color/surface_light"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_circle_dark"
+            android:contentDescription="@string/camera_settings"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_settings" />
+    </LinearLayout>
+
+    <!-- 定位状态胶囊：悬浮在顶部栏下方居中，任何画面比例下都不被遮挡；点击可刷新定位或引导开启 -->
+    <LinearLayout
+        android:id="@+id/locationStatusPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_status_pill_neutral"
+        android:clickable="true"
+        android:elevation="2dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="36dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_location_pin"
+            app:tint="@color/on_status" />
+
+        <TextView
+            android:id="@+id/tvLocationStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/location_status_locating"
+            android:textColor="@color/on_status"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 悬浮 1：系统相机样式拍照比例切换条 -->
+    <LinearLayout
+        android:id="@+id/ratioBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_popover_pill"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <TextView
+            android:id="@+id/ratioOpt1x1"
+            style="@style/CameraRatioOption"
+            android:layout_marginEnd="4dp"
+            android:text="1:1" />
+
+        <TextView
+            android:id="@+id/ratioOpt4x3"
+            style="@style/CameraRatioOption"
+            android:layout_marginEnd="4dp"
+            android:text="4:3" />
+
+        <TextView
+            android:id="@+id/ratioOpt16x9"
+            style="@style/CameraRatioOption"
+            android:layout_marginEnd="4dp"
+            android:text="16:9" />
+
+        <TextView
+            android:id="@+id/ratioOptFull"
+            style="@style/CameraRatioOption"
+            android:fontFamily="sans-serif"
+            android:text="@string/camera_ratio_full" />
+    </LinearLayout>
+
+    <!-- 悬浮 2：相机内水印样式切换面板（样式卡由 CameraActivity 按 WatermarkTemplateRegistry 生成） -->
+    <LinearLayout
+        android:id="@+id/watermarkPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_popover_card"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/camera_watermark_style_title"
+                android:textColor="@color/surface_light"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/camera_watermark_style_hint"
+                android:textColor="@color/camera_on_surface_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <GridLayout
+            android:id="@+id/watermarkStyleGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:useDefaultMargins="false" />
+    </LinearLayout>
+
+    <!-- 底部加高深色操作区 -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/camera_bar_bg"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- 上排：深底胶囊槽快捷焦距档位（1× / 2× / 4×，支持左右横向仿滚轮平滑变焦） -->
+        <com.workstamp.camera.ui.camera.ZoomTrackLayout
+            android:id="@+id/zoomTrack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_zoom_track"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/btnZoom1x"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_zoom_opt_active"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:minWidth="52dp"
+                android:minHeight="40dp"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
+                android:text="1×"
+                android:textColor="@color/surface_light"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnZoom2x"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_zoom_opt_inactive"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:minWidth="52dp"
+                android:minHeight="40dp"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
+                android:text="2×"
+                android:textColor="@color/surface_light"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnZoom4x"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_zoom_opt_inactive"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:minWidth="52dp"
+                android:minHeight="40dp"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
+                android:text="4×"
+                android:textColor="@color/surface_light"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvZoomDynamic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/bg_zoom_opt_active"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:minWidth="52dp"
+                android:minHeight="40dp"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
+                android:textColor="@color/surface_light"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </com.workstamp.camera.ui.camera.ZoomTrackLayout>
+
+        <!-- 下排三列居中对齐：相册缩略图 | 84dp 蓝紫渐变大快门 | 翻转镜头 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <!-- 左：48dp 圆角最近照片缩略图 + 「相册」 -->
+            <LinearLayout
+                android:id="@+id/btnGallery"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:minHeight="68dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardBackgroundColor="@color/camera_control_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/camera_border"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:id="@+id/ivRecentThumb"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/camera_gallery"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_gallery" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:singleLine="true"
+                    android:text="@string/camera_gallery"
+                    android:textColor="@color/surface_light"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 中：84dp 蓝紫渐变外环 + 纯白内圆 + 钴蓝相机图标大快门 -->
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <FrameLayout
+                    android:id="@+id/btnShutter"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_shutter_button"
+                    android:clickable="true"
+                    android:contentDescription="@string/camera_shutter_desc"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_camera_shutter" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <!-- 右：48dp 圆形前后镜头切换 + 「翻转」 -->
+            <LinearLayout
+                android:id="@+id/btnSwitchCamera"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:minHeight="68dp"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_icon_circle_dark">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_camera_flip" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:singleLine="true"
+                    android:text="@string/camera_switch_lens_short"
+                    android:textColor="@color/surface_light"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 权限引导 / 相机异常恢复遮罩层 -->
+    <LinearLayout
+        android:id="@+id/stateOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#F20C0E16"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvOverlayTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/surface_light"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvOverlayDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:textColor="@color/camera_on_surface_muted"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/btnOverlayAction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_brand_gradient_pill"
+            android:gravity="center"
+            android:minWidth="210dp"
+            android:minHeight="52dp"
+            android:paddingHorizontal="24dp"
+            android:textColor="@color/surface_light"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

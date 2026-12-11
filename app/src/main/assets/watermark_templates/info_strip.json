@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "info_strip",
+  "label": "底部信息条",
+  "layout": "strip",
+  "order": 40,
+  "fields": [
+    { "key": "time", "label": "时间" },
+    { "key": "date", "label": "日期" },
+    { "key": "location", "label": "地点" }
+  ],
+  "i18n": {
+    "en": {
+      "label": "Info Strip",
+      "fields": { "time": "Time", "date": "Date", "location": "Location" }
+    }
+  },
+  "colors": {
+    "background": "#99000000",
+    "text": "#FFFFFFFF",
+    "accent": "#FF403DF0",
+    "shadow": "#B3000000"
+  },
+  "metrics": {
+    "horizontalMargin": 0.050,
+    "verticalMargin": 0.048,
+    "shadowRadius": 0.005,
+    "shadowDy": 0.002,
+    "lineSpacing": 0.008,
+    "paddingV": 0.028,
+    "gap": 0.030,
+    "separatorWidth": 0.005,
+    "timeSize": 0.085,
+    "infoSize": 0.034,
+    "timeMaxFraction": 0.65,
+    "infoGap": 0.010
+  }
+}

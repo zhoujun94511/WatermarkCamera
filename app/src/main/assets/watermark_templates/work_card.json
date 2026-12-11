@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "work_card",
+  "label": "工作记录",
+  "layout": "card",
+  "order": 30,
+  "title": "工作记录",
+  "fields": [
+    { "key": "time", "label": "时间" },
+    { "key": "date", "label": "日期" },
+    { "key": "location", "label": "地点" }
+  ],
+  "i18n": {
+    "en": {
+      "label": "Work Log",
+      "title": "Work Log",
+      "fields": { "time": "Time", "date": "Date", "location": "Location" }
+    }
+  },
+  "colors": {
+    "header": "#FF3D3BE7",
+    "background": "#B3191B23",
+    "title": "#FFFFFFFF",
+    "label": "#FFC5C6D1",
+    "text": "#FFFFFFFF",
+    "shadow": "#B3000000"
+  },
+  "metrics": {
+    "horizontalMargin": 0.050,
+    "verticalMargin": 0.048,
+    "shadowRadius": 0.005,
+    "shadowDy": 0.002,
+    "lineSpacing": 0.008,
+    "widthRatio": 0.70,
+    "padding": 0.030,
+    "radius": 0.022,
+    "titleSize": 0.044,
+    "titlePaddingV": 0.016,
+    "rowSize": 0.036,
+    "rowGap": 0.014,
+    "labelGap": 0.024
+  }
+}

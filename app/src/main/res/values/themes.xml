@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WatermarkCamera" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorOnPrimary">@color/surface_light</item>
+        <item name="android:windowBackground">@color/app_surface</item>
+        <item name="android:statusBarColor">@color/camera_bar_bg</item>
+        <item name="android:navigationBarColor">@color/camera_bar_bg</item>
+    </style>
+
+    <!-- 仅启动页使用：系统启动画面与开屏第一帧同一背景、同一居中 Logo -->
+    <style name="Theme.WatermarkCamera.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/app_surface</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.WatermarkCamera</item>
+    </style>
+
+    <!-- 相机页悬浮比例条的单个选项（选中态背景由 CameraActivity 切换） -->
+    <style name="CameraRatioOption">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_zoom_opt_inactive</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/surface_light</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
